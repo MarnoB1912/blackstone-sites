@@ -55,6 +55,9 @@ nav a.l:hover{color:#fff}
 .vcard video{width:100%;height:100%;object-fit:cover}
 .vcard .lbl{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:16px;background:rgba(10,10,11,.75);backdrop-filter:blur(6px);padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .vcard .lbl i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(225,6,0,.3)}
+.snd{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(10,10,11,.7);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.snd svg{width:22px;height:22px}.snd .on{display:none}.snd[aria-pressed="true"] .on{display:inline}.snd[aria-pressed="true"] .off{display:none}
+.snd:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media(max-width:940px){.vcard{max-width:340px;width:100%;aspect-ratio:9/12;margin:0 auto}}
 /* services */
 .svc{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -139,7 +142,7 @@ footer img{height:56px;margin-bottom:14px}
 <div class="btns"><a class="btn r" href="tel:0832705494">Call 083 270 5494</a><a class="btn g" href="https://wa.me/27832705494?text=Hi%20Seri%20Auto%20Service%2C%20I%27d%20like%20to%20book%20my%20car%20in.">WhatsApp to book</a></div>
 <div class="proof"><span><span class="stars">★★★★★</span> 5.0 on Google</span><span>21 reviews</span><span>Legacy Park, Hennopspark</span></div>
 </div>
-<div class="vcard"><video id="hv" src="logo-reveal.mp4" poster="logo-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video></div>
+<div class="vcard"><button type="button" id="snd" class="snd" aria-pressed="false" aria-label="Play music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><video id="hv" src="logo-reveal.mp4" poster="logo-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video></div>
 </div></div>
 
 <div class="svc" id="services"><div class="wrap">
@@ -284,7 +287,9 @@ function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
 go();document.addEventListener('DOMContentLoaded',go);window.addEventListener('load',go);
 ['touchstart','scroll','click','keydown'].forEach(function(e){window.addEventListener(e,go,{passive:true,once:true})});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});
-if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)go()})}).observe(v);})();
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)go()})}).observe(v);
+// Browsers only allow sound after a tap, so the music starts from the speaker button.
+var b=document.getElementById('snd');if(b)b.addEventListener('click',function(){var on=v.muted;v.muted=!on;b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Mute music':'Play music');go()});})();
 </script>
 </body>
 </html>
